@@ -497,7 +497,7 @@ function renderNumbers(){
   } else if(ch>=monthMax){
     real=r50(Math.min(tracked,calc));
     head="Your weight jumped";
-    body="You gained "+ch.toFixed(1)+"kg in a week. That's more than a good bulk would put on in a whole month or more. Some of that is water and food, but you were clearly eating well over maintenance. Your starting number below is the lower of your average and the calculator. Don't add a surplus yet. Eat this for 2 weeks and see where your weekly average goes, then add food from there.";
+    body="You gained "+ch.toFixed(1)+"kg in a week. That's around what a good bulk would put on in a whole month. Some of that is water and food, but you were clearly eating well over maintenance. Your starting number below is the lower of your average and the calculator. Don't add a surplus yet. Eat this for 2 weeks and see where your weekly average goes, then add food from there.";
     rec="Your weight jumped in your assessment week, so I've set you to no surplus. Eat this for 2 weeks, then add food.";
   } else if(ch>wkMax){
     real=r50(Math.min(tracked,calc));
