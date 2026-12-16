@@ -545,7 +545,7 @@ function renderNumbers(){
       <p class="fine">${notes.join(" ")}</p>
       <p class="fine" style="color:var(--muted)">${S.cyc?"This compares averages, so it lines up with your week. The training and rest day numbers above are what you actually eat.":"This is what changes from the way you ate in your assessment week."}</p></div>`;
   }
-  const mLo=(bw*0.005).toFixed(1), mHi=(bw*0.01).toFixed(1), gLo=(bw*0.005/4.33).toFixed(2), gHi=(bw*0.01/4.33).toFixed(2);
+  const mLo=(bw*0.01).toFixed(1), mHi=(bw*0.02).toFixed(1), gLo=(bw*0.01/4.33).toFixed(2), gHi=(bw*0.02/4.33).toFixed(2);
 
   out.innerHTML=`
   <div class="stack-lg">
@@ -603,7 +603,7 @@ function renderNumbers(){
     ${S.cyc?dayBlock("Training day",protein*4+fat*9+trainCarbs*4,protein,trainCarbs,fat)+dayBlock("Rest day",protein*4+fat*9+restCarbs*4,protein,restCarbs,fat):dayBlock("Every day",protein*4+fat*9+carbs*4,protein,carbs,fat)}
     <p class="fine">These numbers assume your steps and cardio stay where they were in your assessment week.</p>
     ${cmp}
-    <div class="verdict"><h3>Your target rate of gain</h3><p>Aim to gain 0.5–1% of your bodyweight a month. For you that's <b>${mLo}–${mHi}kg a month</b>, or roughly ${gLo}–${gHi}kg a week on your weekly average. Faster than that may just be fat gain, so keep an eye on visuals and make sure you're taking weekly check-in photos. No movement for 2 weeks, add 100–200 calories. This is a guide, not a rule: if you're newer to lifting you can gain a bit quicker, and if you've been training years, expect the lower end.</p></div>
+    <div class="verdict"><h3>Your target rate of gain</h3><p>Aim to gain 1–2% of your bodyweight a month. For you that's <b>${mLo}–${mHi}kg a month</b>, or roughly ${gLo}–${gHi}kg a week on your weekly average. Faster than that may just be fat gain, so keep an eye on visuals and make sure you're taking weekly check-in photos. No movement for 2 weeks, add 100–200 calories. This is a guide, not a rule: make sure you're monitoring everything based on you and how it affects your physique.</p></div>
     <button class="btn" type="button" id="toTrain">Pick my split</button>
   </div>`;
   if($("backTrack"))$("backTrack").addEventListener("click",()=>{S.useCalc=false;save();showTab("week");window.scrollTo({top:0})});
