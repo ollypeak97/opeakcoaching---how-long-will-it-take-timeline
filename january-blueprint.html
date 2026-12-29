@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The January Blueprint | OPEAKCOACHING</title>
+<meta name="description" content="Work out your calories and macros, pick a 3, 4 or 5 day training split and log 8 weeks of training. Free.">
+<meta property="og:title" content="The January Blueprint | OPEAKCOACHING">
+<meta property="og:description" content="Your free calorie and training blueprint. Know your numbers, pick your split and log 8 weeks.">
+<meta property="og:image" content="https://www.opeakcoaching.com/og-image-january.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+:root{
+  --bg:#070807; --panel:#111311; --panel-2:#181b18; --line:#262b26;
+  --fg:#f1f4f0; --muted:#8d978c; --accent:#0dff00; --accent-ink:#041004; --warn:#ffb020;
+  --display:"Anton","Impact","Arial Narrow",sans-serif;
+  --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 64px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1;text-wrap:balance;margin:0}
+h1{font-size:clamp(46px,11vw,84px)}
+h1 .g{color:var(--accent)}
+h2{font-size:clamp(30px,6vw,40px)}
+h3{font-size:22px}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--fg);max-width:60ch;font-size:17px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.stack-lg{display:flex;flex-direction:column;gap:28px}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);text-align:center}
+.foot a{font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.foot a:hover{color:var(--accent)}
+.brand .logo{width:84px;height:auto;display:block}
+.brand{align-items:flex-end}
+.brand b{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.04em}
+.brand b span{color:var(--accent)}
+.hero{display:flex;flex-direction:column;gap:16px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+
+/* gate */
+.gate{background:var(--panel);border:1px solid var(--line);padding:24px;margin-top:28px;display:flex;flex-direction:column;gap:16px}
+.gate ul{margin:0;padding-left:20px;color:var(--fg);display:flex;flex-direction:column;gap:4px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row > *{flex:1 1 200px;min-width:0}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+input,select{font:500 16px var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);padding:11px 12px;width:100%;border-radius:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.btn{font:400 20px var(--display);letter-spacing:.04em;text-transform:uppercase;background:var(--accent);color:var(--accent-ink);border:0;padding:14px 22px;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn-ghost{font:600 13px var(--body);letter-spacing:.06em;text-transform:uppercase;background:transparent;color:var(--muted);border:1px solid var(--line);padding:9px 14px;cursor:pointer}
+.btn-ghost:hover{color:var(--fg);border-color:var(--muted)}
+.fine{font-size:15px;color:var(--fg)}
+.vs .fine,.stepper .fine,.gate .fine{font-size:13px;color:var(--muted)}
+.err{color:var(--warn);font-size:14px}
+
+/* tabs */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 0 24px;border-bottom:1px solid var(--line)}
+.tab{min-width:0;background:transparent;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:12px 6px 10px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px}
+.tab small{font:500 11px var(--mono);letter-spacing:.1em}
+.tab span{font:400 clamp(14px,3.8vw,18px)/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+.tab[aria-selected="true"] small{color:var(--accent)}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:0;table-layout:fixed;font-variant-numeric:tabular-nums}
+th,td{padding:0;border-bottom:1px solid var(--line);text-align:left}
+th{font:500 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 6px;background:var(--panel);vertical-align:bottom}
+td.day{font:400 15px var(--display);text-transform:uppercase;padding:0 8px;white-space:nowrap;width:44px}
+td input{border:0;border-left:1px solid var(--line);background:transparent;font-family:var(--mono);font-size:15px;padding:12px 6px;min-width:0}
+td input::placeholder{color:#3a413a}
+tfoot td{font:500 14px var(--mono);padding:12px 6px;background:var(--panel-2);color:var(--accent);border-left:1px solid var(--line)}
+tfoot td:first-child{font:400 16px var(--display);color:var(--fg);border-left:0}
+table.cmp{min-width:0}
+table.cmp td{padding:12px 10px;font:500 15px var(--mono);border-left:1px solid var(--line)}
+table.cmp td.day{border-left:0;font:400 16px var(--display)}
+table.cmp td.chg{color:var(--accent)}
+.igwarn{border:1px solid var(--fg);padding:14px 16px;margin-bottom:16px}
+.igwarn p{font-size:15px}
+.dayblk{display:flex;flex-direction:column;gap:8px}
+.stats{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.st{background:var(--panel);padding:16px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.st span{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.st b{font:400 clamp(22px,5vw,34px)/1 var(--display);font-weight:400;color:var(--fg);font-variant-numeric:tabular-nums}
+.st.cal b{color:var(--accent)}
+@media (max-width:520px){.st{padding:12px 8px}.st span{font-size:9px;letter-spacing:.06em}}
+.req{display:inline-block;vertical-align:middle;margin-left:8px;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent);padding:3px 8px}
+.row.about{align-items:flex-end}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:5px 10px;color:var(--muted)}
+.pill.on{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+.pill.ex{color:var(--fg);border-color:var(--fg)}
+
+/* numbers */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.vs > div{background:var(--panel);padding:18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.vs .big{font:400 clamp(40px,9vw,58px)/1 var(--display);font-variant-numeric:tabular-nums}
+.vs .you .big{color:var(--accent)}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:96px 1fr 64px;gap:10px;align-items:center;font:500 13px var(--mono);color:var(--muted)}
+.bar i{display:block;height:14px;background:var(--line)}
+.bar i b{display:block;height:100%;background:var(--muted)}
+.bar.you i b{background:var(--accent)}
+.bar em{font-style:normal;color:var(--fg);text-align:right}
+.verdict{border:1px solid var(--accent);padding:18px;display:flex;flex-direction:column;gap:8px}
+.verdict.warn{border-color:var(--warn)}
+.verdict.warn h3{color:var(--warn)}
+.verdict h3{color:var(--accent)}
+.real{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.real .big{font:400 64px/1 var(--display);color:var(--fg)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+#proSeg,#fatSeg{grid-template-columns:repeat(4,minmax(0,1fr))}
+.seg.seg2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.macros.one{grid-template-columns:1fr}
+.seg button{min-width:0;background:var(--panel);border:0;color:var(--muted);padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;text-align:left}
+.seg button b{font:400 18px var(--display);text-transform:uppercase;color:inherit;letter-spacing:.03em}
+.seg button small{font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.macros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.macros > div{background:var(--panel);padding:16px;display:flex;flex-direction:column;gap:10px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:baseline;font-variant-numeric:tabular-nums}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font:500 15px var(--mono);text-align:right}
+.kv dd.cal{font:400 28px/1 var(--display);color:var(--accent)}
+.kv dt:first-of-type{padding-bottom:4px}
+.empty{border:1px dashed var(--line);padding:24px;color:var(--fg)}
+
+/* training */
+.logbar{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.daytabs{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.daytabs button{min-width:0;background:var(--panel);border:0;color:var(--muted);font:400 clamp(13px,3.6vw,16px)/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;padding:12px 4px;cursor:pointer;text-align:center}
+.daytabs button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.wk{display:flex;align-items:center;border:1px solid var(--line);align-self:flex-start}
+.wk button{background:transparent;border:0;color:var(--fg);font:500 18px var(--mono);width:42px;height:42px;cursor:pointer}
+.wk button:disabled{color:var(--line);cursor:default}
+.wk span{font:400 18px var(--display);text-transform:uppercase;letter-spacing:.03em;padding:0 10px;border-inline:1px solid var(--line);line-height:42px;min-width:96px;text-align:center}
+.exlist{display:flex;flex-direction:column;gap:12px}
+.exc{background:var(--panel);border:1px solid var(--line)}
+.exc header{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:14px 16px;align-items:start}
+.exc header b{font:400 22px/1 var(--display);color:var(--accent);padding-top:2px}
+.exc h3{font-size:20px}
+.tgt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tgt span{font:500 12px var(--mono);color:var(--fg);border:1px solid var(--fg);padding:3px 8px}
+.tgt span.note{color:var(--fg);border-color:var(--fg);font-weight:500}
+.sets{border-top:1px solid var(--line)}
+.srow{display:grid;grid-template-columns:44px minmax(0,1fr) 84px 72px;align-items:center;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.srow:last-child{border-bottom:0}
+.srow > span{padding:0 12px;font:500 14px var(--mono);color:var(--muted)}
+.srow.h > span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding-block:8px;background:var(--panel-2)}
+.srow input{border:0;border-left:1px solid var(--line);background:transparent;font:500 16px var(--mono);padding:11px 10px;text-align:center}
+.srow input::placeholder{color:#4c554b}
+.recnote{border:1px solid var(--accent);color:var(--accent);padding:10px 14px;font-weight:600}
+.ready{border:1px solid var(--fg);padding:18px;display:flex;flex-direction:column;gap:10px}
+.ready h3{color:var(--fg)}
+.ready p{max-width:62ch}
+.ready a{color:var(--accent)}
+.stepper{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stepper input{width:90px;border:0;background:transparent;font:400 20px var(--display);text-align:center;padding:0;color:var(--fg)}
+.mac{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line)}
+.mac > div{background:var(--panel);padding:18px}
+.machead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.machead span{font:500 15px var(--mono);color:var(--accent)}
+.ssgroup{border:1px solid var(--accent);padding:12px;display:flex;flex-direction:column;gap:10px}
+.ssgroup > p{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+
+/* approach */
+.rules{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.rule{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}
+.rule > b{font:400 30px/1 var(--display);color:var(--accent)}
+.rule div{display:flex;flex-direction:column;gap:8px;min-width:0}
+.rule p{color:var(--fg);max-width:62ch}
+.cta{background:var(--accent);color:var(--accent-ink);padding:24px;display:flex;flex-direction:column;gap:12px}
+.cta h2{font-size:clamp(32px,7vw,46px)}
+.cta a{font:400 20px var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--accent);background:var(--accent-ink);padding:14px 20px;text-decoration:none;align-self:flex-start}
+@media (max-width:520px){#proSeg,#fatSeg{grid-template-columns:repeat(2,minmax(0,1fr))}.seg button{padding:10px}.seg button b{font-size:16px}.seg button small{font-size:12px}.vs{grid-template-columns:1fr}.macros{grid-template-columns:1fr}.bar{grid-template-columns:80px 1fr 56px}}
+@media (prefers-reduced-motion:no-preference){.panel-in{animation:in .25s ease-out}@keyframes in{from{transform:translateY(6px)}to{transform:none}}}
+/* January additions */
+.help{margin-top:36px;text-align:center;font-weight:600}.help a{color:var(--accent);display:inline-block;padding:10px 0}.help:not([hidden])+.foot{margin-top:24px}
+.checks{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.eg{border:1px solid var(--line)}.eg th:first-child{width:46px}table.eg td:first-child{border-left:0}table.eg td:last-child{font-family:var(--body);font-weight:600}
+#styleSeg .sub{font-weight:700;margin-bottom:4px}
+.seg button,.pace button{font-family:var(--body)}
+.logbar,.exc{scroll-margin-top:84px}
+.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tab{padding-inline:4px}
+.tab small{font-size:10px;letter-spacing:.04em}
+.tab span{font-size:clamp(13px,3.6vw,18px)}
+.btn-ghost{min-height:44px}
+.two{display:flex;gap:8px}
+.two>span{position:relative;flex:1;min-width:0}
+.two i,.unit i{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:500 13px var(--mono);color:var(--muted);pointer-events:none;text-transform:none;letter-spacing:0}
+.unit{position:relative;display:block}
+.two input,.unit input{padding-right:34px}
+input[type=date]{min-height:46px}
+.ulab{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ut{display:flex;border:1px solid var(--line)}
+.ut button{background:transparent;border:0;color:var(--muted);font:600 14px var(--body);padding:0 14px;min-height:40px;cursor:pointer}
+.ut button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.fld{display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pace{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line)}
+.pace button{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 96px;gap:8px;align-items:center;text-align:left;background:var(--panel);border:0;color:var(--fg);padding:12px 14px;cursor:pointer;font:500 15px/1.25 var(--body);font-variant-numeric:tabular-nums}
+.pace b{font:400 20px/1.1 var(--display);text-transform:uppercase;display:block}
+.pace small{color:var(--muted);font-size:13px;display:block}
+.pace button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.pace button[aria-pressed=true] small{color:var(--accent-ink)}
+.pace button:disabled{opacity:.62;cursor:not-allowed}
+.tag{font:600 13px/1.2 var(--body);text-align:right}
+.tag.hard,.tag.no{color:var(--warn)}
+.pace [aria-pressed=true] .tag{color:var(--accent-ink)}
+.stepper .wk span{min-width:120px}
+.wk button{width:44px;height:44px}.wk span{line-height:44px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.days div{background:var(--panel);padding:10px 3px;text-align:center;font-size:13px;line-height:1.2}
+.days div b{display:block;font:500 12px var(--mono);color:var(--muted);margin-bottom:5px}
+.days .on{color:var(--accent);font-weight:600}
+.cue{background:var(--accent);color:var(--accent-ink);padding:16px 18px}
+.cue h3{margin-bottom:6px}
+.up{color:var(--accent);font-weight:600;font-size:14px;margin-top:8px}
+.grid8{display:grid;grid-template-columns:minmax(74px,1.6fr) repeat(8,minmax(0,1fr));gap:3px;font:500 13px var(--mono);align-items:center}
+.grid8 span{text-align:center;color:var(--muted)}
+.grid8 span.n{text-align:left;color:var(--fg);font:500 14px/1.2 var(--body)}
+.grid8 button{height:32px;padding:0;border:1px solid var(--line);background:var(--panel);color:var(--accent-ink);cursor:pointer;font:600 14px var(--body)}
+.grid8 button.part{background:linear-gradient(to top,var(--accent) 45%,var(--panel) 45%)}
+.grid8 button.full{background:var(--accent)}
+.wdays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chart svg{display:block;width:100%;height:230px}
+table.cmp th,table.cmp td{font-size:14px}
+.verdict.soft{border-color:var(--fg)}.verdict.soft h3{color:var(--fg)}
+.note{border-left:0;color:var(--muted);font-size:14px}
+.rule ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+@media(max-width:520px){.pace button{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 76px;padding:14px 10px}.srow{grid-template-columns:36px minmax(0,1fr) 74px 66px}.srow>span{padding:0 8px;font-size:13px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.st span{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><img class="logo" src="data:image/png;base64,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
+" alt="OPEAK Coaching" width="218" height="290"></div>
+
+  <div class="igwarn" id="igWarn" hidden>
+    <p><b>Open this in your browser to keep your logs.</b> You're inside another app, so they might not save here. Tap the ••• menu and choose "Open in external browser" before you start.</p>
+  </div>
+
+  <section class="hero" id="hero">
+    <h1>The <span class="g">January</span><br>Blueprint</h1>
+    <p class="lede"><b>Your free calorie and training blueprint.</b></p>
+    <p class="lede">Most people have got no clue what to do in January. They usually go all in, eating nothing and training non-stop, then by February they're done.</p>
+    <p class="lede">January is about building something you can maintain for the year. This will give you the best start possible.</p>
+  </section>
+
+  <section class="gate" id="gate">
+    <h2>Get the blueprint</h2>
+    <ul>
+      <li>Your maintenance calories, and how many to drop if you want to lose fat</li>
+      <li>Your macros, higher protein or higher carb</li>
+      <li>A 3, 4 or 5 day training split. Pick what fits your week</li>
+      <li>8 weeks of training logs, so you know what to beat every session</li>
+      <li>A weekly check in that tells you when to change your calories and when to leave them alone</li>
+    </ul>
+    <form id="gateForm" class="stack" novalidate>
+      <div class="row">
+        <label class="f">First name<input id="gName" autocomplete="given-name" required></label>
+        <label class="f">Email<input id="gEmail" type="email" autocomplete="email" required></label>
+      </div>
+      <p class="err" id="gErr" role="alert" hidden></p>
+      <button class="btn" type="submit" id="gBtn">Get my blueprint</button>
+      <p class="fine">You'll also get my weekly email. Unsubscribe any time.</p>
+    </form>
+  </section>
+
+  <section id="app" hidden>
+    <nav class="tabs" role="tablist" aria-label="Blueprint steps">
+      <button class="tab" role="tab" data-tab="cals" aria-selected="true"><small>STEP 1</small><span>Calories</span></button>
+      <button class="tab" role="tab" data-tab="macros" aria-selected="false"><small>STEP 2</small><span>Macros</span></button>
+      <button class="tab" role="tab" data-tab="train" aria-selected="false"><small>STEP 3</small><span>Training</span></button>
+      <button class="tab" role="tab" data-tab="check" aria-selected="false"><small>WEEKLY</small><span>Check in</span></button>
+      <button class="tab" role="tab" data-tab="guide" aria-selected="false"><small>READ</small><span>Guide</span></button>
+    </nav>
+
+    <div class="stack-lg" data-panel="cals">
+      <div class="stack">
+        <h2 id="hello">Find your numbers</h2>
+        <p class="lede">Maintenance is the calories that keep your weight where it is. Everything else comes off that number, so we start there.</p>
+      </div>
+      <div class="stack">
+        <div class="row" id="bodyForm"></div>
+        <div class="row">
+          <label class="f">Age<input id="pAge" type="number" inputmode="numeric" min="18" max="80" placeholder="e.g. 30"></label>
+          <label class="f">Sex<select id="pSex"><option value="m">Male</option><option value="f">Female</option></select></label>
+        </div>
+        <div class="row">
+          <label class="f">Your job<select id="pJob">
+            <option value="desk">Sat down most of the day</option>
+            <option value="feet">On my feet a lot</option>
+            <option value="phys">Physical, lifting and carrying</option>
+          </select></label>
+          <label class="f">Average daily steps<select id="pSteps">
+            <option value="0">Under 5,000</option>
+            <option value="1">5,000 to 8,000</option>
+            <option value="2">8,000 to 11,000</option>
+            <option value="3">11,000 to 15,000</option>
+            <option value="4">Over 15,000</option>
+          </select></label>
+        </div>
+        <p class="note">Count all your steps, including the ones at work. Check the health app on your phone and use your average from a normal week, not Christmas week.</p>
+      </div>
+      <div class="stack">
+        <h3>What are you doing this January?</h3>
+        <div class="seg seg2" id="goalSeg">
+          <button type="button" data-g="lose"><b>Drop fat</b></button>
+          <button type="button" data-g="hold"><b>Maintenance</b></button>
+        </div>
+      </div>
+      <div id="calsOut"></div>
+    </div>
+
+    <div class="stack-lg" data-panel="macros" hidden><div id="macOut"></div></div>
+
+    <div class="stack-lg" data-panel="train" hidden>
+      <div class="seg seg2" id="tvSeg">
+        <button type="button" data-tv="how"><b>How to train</b></button>
+        <button type="button" data-tv="plan"><b>Your plan</b></button>
+      </div>
+      <div id="howOut" class="stack-lg"></div>
+      <div id="planBox" class="stack-lg">
+      <div class="stack">
+        <h2>Pick your split</h2>
+        <p class="lede">Pick the one you'll still be hitting in week 8, not the one that sounds best on 1st January. Three sessions you turn up for beats five you don't.</p>
+      </div>
+      <div class="seg" id="splitSeg">
+        <button type="button" data-split="3"><b>3 days</b><small>Full body x3</small></button>
+        <button type="button" data-split="4"><b>4 days</b><small>Push · Pull · Lower · Upper</small></button>
+        <button type="button" data-split="5"><b>5 days</b><small>Push · Pull · Legs · Upper · Legs &amp; arms</small></button>
+      </div>
+      <div id="splitOut" class="stack-lg"></div>
+      </div>
+    </div>
+
+    <div class="stack-lg" data-panel="check" hidden>
+      <div class="stack">
+        <h2>Weekly check in</h2>
+        <p class="lede">Weigh in every morning after the toilet, before food. Ignore the daily number. The weekly average is what counts. Once all 7 are in, this tells you what to do with it.</p>
+      </div>
+      <div id="checkOut" class="stack-lg"></div>
+    </div>
+
+    <div class="stack-lg" data-panel="guide" hidden>
+      <div class="stack">
+        <h2>What to do</h2>
+        <p class="lede">The calculator gives you a starting point. This is how you turn it into a result.</p>
+      </div>
+      <div class="rules">
+        <div class="rule"><b>1</b><div><h3>Sort it before you start</h3><ul>
+          <li>Get the Christmas food out of the house.</li>
+          <li>Do a proper food shop. Pick two protein sources, two carbs and plenty of veg.</li>
+          <li>Save your calories and macros into MyFitnessPal or whatever you track with.</li>
+          <li>Choose your training days and put them in your calendar.</li>
+          <li>Take front, side and back photos. You'll want them in week 8.</li></ul></div></div>
+        <div class="rule"><b>2</b><div><h3>Don't trust the first drop</h3><p>You could lose a couple of kilos in the first week or two. Most of that is water and food from Christmas, not fat. It's a good start, but don't expect it every week, and don't panic when it slows down.</p></div></div>
+        <div class="rule"><b>3</b><div><h3>Track everything for 8 weeks</h3><p>Weigh your food, raw where you can, and match it to the raw entry in your app. Oils, sauces, milk in your tea, drinks and the bits you pick at all count. Most people who think their metabolism is broken are just missing these.</p></div></div>
+        <div class="rule"><b>4</b><div><h3>Hit things in this order</h3><p>Calories first. That decides whether you lose weight. Protein second. That decides how much muscle you keep. Carbs and fats third. If you hit calories and protein and your carbs are 20g out, it was a good day.</p><p>Within 100 calories and 10g of protein is a hit. You don't need to be perfect.</p></div></div>
+        <div class="rule"><b>5</b><div><h3>Stay full</h3><p>Hunger is normal in a deficit, but you can make it a lot easier. Have protein at every meal, fill half your plate with veg, choose potatoes, fruit and oats over snacks, and save calories for the time of day you struggle most.</p><p>Salad is an easy way to fill a meal up too. Just be aware of the calories if it's pre-packed, because dressings and toppings add up.</p><p>Drink 2–3 litres of water a day. Get 7–9 hours of sleep too, because bad sleep makes you hungrier.</p></div></div>
+        <div class="rule"><b>6</b><div><h3>Keep your steps level</h3><p>When you eat less you move less without noticing, and your deficit disappears. Pick a step count you can hit every day and hold it. If you're under 7k now, add 1–2k rather than jumping to 15k and quitting.</p></div></div>
+        <div class="rule"><b>7</b><div><h3>Don't write off the weekend</h3><p>Weekends count. You can easily wipe out a whole week's worth of deficit in 2 days.</p><p>If you go over, don't starve yourself the next day. Go straight back to your normal numbers.</p></div></div>
+      </div>
+      <div class="cta">
+        <p style="font-weight:700;font-size:18px">Stuck on any of it? Drop me a message on Instagram and I'll help you out.</p>
+        <a href="https://ig.me/m/opeakfitness" target="_blank" rel="noopener">@OPEAKFITNESS</a>
+      </div>
+      <p class="note">This is a tool and a guide, not medical advice. If something's not right, don't ignore it. Get it checked.</p>
+    </div>
+  </section>
+  <p class="help" id="help" hidden>Need help? <a href="https://ig.me/m/opeakfitness" target="_blank" rel="noopener">Message me on Instagram</a></p>
+  <footer class="foot"><a href="https://instagram.com/opeakfitness" target="_blank" rel="noopener">@opeakfitness</a></footer>
+</div>
+<script>
+/* ---------- setup ---------- */
+const KEY="opc-january-v1", WEEKS=8, KCAL_KG=7700, LB=2.20462;
+let S={unlocked:false,name:"",unit:"kg",hunit:"cm",w:null,h:null,age:"",sex:"m",job:"desk",steps:"1",goal:"lose",drop:500,start:"",
+  style:"hpmf",tweak:0,cyc:false,split:"3",adj:0,adjWk:0,log:{},wi:{},lw:1,ld:0,cw:1,tab:"cals",tv:"how",chg:null};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const num=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)?n:null};
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const r50=n=>Math.round(n/50)*50;
+const fmt=n=>Math.round(n).toLocaleString("en-GB");
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const dstr=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+if(!S.start){const d=new Date();d.setDate(d.getDate()+(8-d.getDay())%7);S.start=dstr(d)} // next Monday, or today if it is one
+const startDate=add=>{const [y,m,d]=S.start.split("-").map(Number);return new Date(y,m-1,d+(add||0))};
+const nice=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:d.getFullYear()===startDate().getFullYear()?undefined:"numeric"});
+/* which of the 8 weeks today falls in, from the start date */
+const curWeek=()=>{const n=new Date(),d=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-startDate())/864e5);return Math.max(1,Math.min(8,Math.floor(d/7)+1))};
+/* training only jumps when the week really changes, so a refresh mid-session doesn't move them */
+function syncWeek(){const w=curWeek();if(S.seen!==w){S.seen=w;S.lw=w;S.cw=w;save();return true}return false}
+/* weights are always stored in kg */
+const wt=kg=>{if(S.unit==="kg")return kg.toFixed(1)+"kg";const t=Math.round(kg*LB);return Math.floor(t/14)+"st "+t%14+"lb"};
+const dw=(kg,p=1)=>S.unit==="kg"?kg.toFixed(p)+"kg":(kg*LB).toFixed(1)+"lb";
+function wInputs(key,kg,label){
+  if(S.unit==="kg")return `<span class="unit"><input id="w-${key}-0" data-wk="${key}" inputmode="decimal" value="${kg==null?"":+kg.toFixed(1)}" aria-label="${label} in kg"><i>kg</i></span>`;
+  let st="",lb="";if(kg!=null){const t=Math.round(kg*LB*10)/10;st=Math.floor(t/14);lb=+(t-st*14).toFixed(1)}
+  return `<span class="two"><span><input id="w-${key}-0" data-wk="${key}" inputmode="numeric" value="${st}" aria-label="${label}, stone"><i>st</i></span><span><input id="w-${key}-1" data-wk="${key}" inputmode="decimal" value="${lb}" aria-label="${label}, pounds"><i>lb</i></span></span>`;
+}
+function wRead(key){
+  const a=num($("w-"+key+"-0").value);if(a==null)return null;
+  return S.unit==="kg"?a:(a*14+(num($("w-"+key+"-1").value)||0))/LB;
+}
+/* re-render without losing the focused control */
+function paint(el,html){const a=document.activeElement,id=a&&el.contains(a)?a.id:"";el.innerHTML=html;if(id&&$(id))$(id).focus({preventScroll:true})}
+const press=(sel,attr,val)=>document.querySelectorAll(sel+" button").forEach(b=>b.setAttribute("aria-pressed",b.dataset[attr]===String(val)));
+
+/* ---------- gate ---------- */
+function unlock(){
+  $("gate").hidden=true;$("hero").hidden=true;$("app").hidden=false;window.scrollTo({top:0});
+  if(S.name)$("hello").textContent=S.name+", find your numbers";
+}
+const showErr=t=>{$("gErr").textContent=t;$("gErr").hidden=false};
+$("gateForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const n=$("gName").value.trim(),em=$("gEmail").value.trim();
+  if(!n)return showErr("Add your first name so I know who I'm talking to.");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return showErr("That email doesn't look right. Check it and try again.");
+  $("gBtn").disabled=true;$("gBtn").textContent="Unlocking…";$("gErr").hidden=true;
+  fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,firstName:n,tag:"januaryblueprint"})})
+    .then(r=>r.ok).catch(()=>false).then(ok=>{
+      if(!ok){$("gBtn").disabled=false;$("gBtn").textContent="Get my blueprint";showErr("That didn't go through. Check your email and connection, then try again.");return}
+      S.unlocked=true;S.name=n;save();unlock();showTab("cals");
+    });
+});
+
+/* ---------- tabs ---------- */
+const PAINT={cals:()=>drawCals(),macros:()=>drawMacros(),train:()=>drawTrain(),check:()=>drawCheck(),guide:()=>{}};
+function showTab(t){
+  S.tab=t;save();
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
+  document.querySelectorAll("[data-panel]").forEach(p=>{p.hidden=p.dataset.panel!==t});
+  $("help").hidden=t==="guide"; // Guide has the full Instagram box
+  PAINT[t]();
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-tab],[data-go]");if(!b)return;
+  showTab(b.dataset.tab||b.dataset.go);window.scrollTo({top:0});
+});
+
+/* ---------- calorie maths ---------- */
+/* activity = steps plus a bit for the job, assuming 3 to 5 gym sessions a week */
+const STEPS=[1.35,1.4,1.5,1.58,1.65],JOB={desk:0,feet:.05,phys:.12};
+const floorCal=()=>S.sex==="f"?1200:1500;
+function base(){
+  const age=num(S.age),miss=[];
+  if(!(S.w>=40&&S.w<=250))miss.push("weight");
+  if(!(S.h>=130&&S.h<=220))miss.push("height");
+  if(!(age>=18&&age<=80))miss.push("age (18 to 80)");
+  if(miss.length)return {miss};
+  const bmr=10*S.w+6.25*S.h-5*age+(S.sex==="f"?-161:5);
+  const calc=r50(bmr*(STEPS[S.steps]+JOB[S.job]));
+  return {bmr,calc,maint:calc};
+}
+const DROPS=[[300,"Slower","The easiest to stick to. Good if you've struggled with diets before, you're already fairly lean or you want to keep training as well as you can."],
+  [500,"Solid","Enough to see it working, without feeling like you're on a diet all day. If you're not sure, start here."],
+  [700,"Faster","Quicker, but you'll be hungrier and training will feel tougher. Best if you've got more to lose, and for 8 weeks at most before you ease off."]];
+/* the one source of truth for every tab */
+function plan(){
+  const b=base();if(b.miss)return {err:"need",miss:b.miss};
+  if(S.goal==="hold")return {...b,rate:0,drop:0,planned:b.maint,target:Math.max(floorCal(),b.maint+S.adj)};
+  if(S.w/(S.h/100)**2<18.5)return {...b,err:"under"};
+  const rows=DROPS.map(([d,tag,why])=>({d,tag,why,eat:b.maint-d,ok:b.maint-d>=floorCal()})),can=rows.filter(r=>r.ok);
+  if(!can.length)return {...b,err:"floor"};
+  const pick=can.find(r=>r.d===S.drop)||can[can.length-1];
+  /* tweak = their own adjustment to the plan, adj = changes made from check ins */
+  const planned=clamp(pick.eat+S.tweak,floorCal(),b.maint);
+  return {...b,rows,pick,drop:b.maint-planned,rate:(b.maint-planned)*7/KCAL_KG,planned,target:clamp(planned+S.adj,floorCal(),b.maint+500)};
+}
+const errBox=p=>{
+  const [h,t]={need:["Fill in the boxes first","I still need your "+(p.miss||[]).join(", ").replace(/, ([^,]*)$/," and $1")+"."],
+    under:["Dropping fat isn't the move","You're already under a healthy weight for your height. Choose Maintenance, eat well and focus on getting stronger."],
+    floor:["You don't have much room to cut","Your maintenance is already close to the lowest I'd go, so a big calorie drop isn't the answer. Choose Maintenance, train, and build your steps up. If you want a second opinion, message me."]}[p.err];
+  return `<div class="empty stack"><h3>${h}</h3><p>${t}</p>${S.tab==="cals"?"":'<button class="btn-ghost" type="button" data-go="cals" style="align-self:flex-start">Go to Calories</button>'}</div>`;
+};
+
+/* ---------- calories tab ---------- */
+const resetPlan=()=>{S.adj=0;S.tweak=0};
+/* run a calorie change they make themselves and note the week, so Check in waits 2 weeks. Putting it back in the same week cancels it */
+function ownChange(fn){
+  const a=plan().target,w=curWeek();fn();const b=plan().target;
+  if(a==null||b==null||a===b)return;
+  if(!S.chg||S.chg.at!==w)S.chg={at:w,from:a,prev:S.adjWk};
+  S.adjWk=b===S.chg.from?S.chg.prev:w;if(b===S.chg.from)S.chg=null;
+}
+function drawForm(){
+  press("#goalSeg","g",S.goal);
+  const tin=S.h==null?null:Math.round(S.h/2.54);
+  const tog=(k,a)=>`<span class="ut">${a.map(([v,l])=>`<button type="button" id="u-${v}" data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${l}</button>`).join("")}</span>`;
+  paint($("bodyForm"),`<div class="fld"><div class="ulab"><span>Weight</span>${tog("unit",[["kg","kg"],["st","Stone"]])}</div>${wInputs("me",S.w,"Weight")}</div>
+  <div class="fld"><div class="ulab"><span>Height</span>${tog("hunit",[["cm","cm"],["ft","Feet"]])}</div>${S.hunit==="cm"
+    ?`<span class="unit"><input id="h0" inputmode="numeric" value="${S.h==null?"":Math.round(S.h)}" aria-label="Height in cm"><i>cm</i></span>`
+    :`<span class="two"><span><input id="h0" inputmode="numeric" value="${tin==null?"":Math.floor(tin/12)}" aria-label="Height, feet"><i>ft</i></span><span><input id="h1" inputmode="numeric" value="${tin==null?"":tin%12}" aria-label="Height, inches"><i>in</i></span></span>`}</div>`);
+  $("bodyForm").querySelectorAll("input").forEach(i=>i.addEventListener("input",()=>{
+    if(i.dataset.wk)S.w=wRead("me");
+    else{const a=num($("h0").value);S.h=a==null?null:S.hunit==="cm"?a:(a*12+(num($("h1").value)||0))*2.54}
+    save();drawCals();
+  }));
+  $("bodyForm").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{S[b.dataset.k]=b.dataset.v;save();drawForm();drawCals()}));
+}
+[["pAge","age"],["pSex","sex"],["pJob","job"],["pSteps","steps"]].forEach(([id,k])=>{$(id).value=S[k];$(id).addEventListener("input",()=>{S[k]=$(id).value;save();drawCals()})});
+document.querySelectorAll("#goalSeg button").forEach(b=>b.addEventListener("click",()=>{if(S.goal===b.dataset.g)return;ownChange(()=>{S.goal=b.dataset.g;resetPlan()});save();drawForm();drawCals()}));
+
+function drawCals(){
+  const p=plan(),out=$("calsOut");
+  if(p.err==="need"){paint(out,errBox(p));return}
+  const maint=`<div class="stack"><h2>Your rough maintenance</h2>
+    <div class="real"><span class="big" style="color:var(--accent)">${fmt(p.maint)}</span><span>calories a day</span></div>
+    <p class="fine">Eat this and your weight should stay about the same. It's a formula, so it could be 10% out either way. Your weekly check ins will show you if it needs adjusting.</p></div>`;
+  let rest="";
+  if(p.err)rest=errBox(p);
+  else if(S.goal==="hold")rest=`<div class="verdict"><h3>Eat at maintenance</h3><p>Keep your calories at <b>${fmt(p.target)}</b> a day, hit your protein and get stronger every week. If you're new to lifting or coming back after time off, you can build muscle and lose a bit of fat without the scale moving much. Go off photos, how your clothes fit and your training log.</p></div>`;
+  else rest=`<div class="stack"><h2>Pick your calorie drop</h2>
+      <div class="pace" id="pace">${p.rows.map(r=>`<button type="button" id="dr${r.d}" data-d="${r.d}" aria-pressed="${r===p.pick}" ${r.ok?"":"disabled"}>
+        <span><b>−${r.d}</b><small>calories a day</small></span><span><b>${r.ok?fmt(r.eat):"–"}</b><small>to eat a day</small></span>
+        <span class="tag ${r.ok?"":"no"}">${r.ok?r.tag:"Too low for you"}</span></button>`).join("")}</div></div>
+    <div class="verdict"><h3>Your calories</h3><div class="real"><span class="big">${fmt(p.target)}</span><span>calories a day</span></div>
+      ${p.target!==p.pick.eat?`<p><b>Includes the changes you've made.</b> The ${p.pick.d} drop on its own is ${fmt(p.pick.eat)}.</p>`:""}<p>${p.pick.why}</p></div>`;
+  paint(out,`<div class="stack-lg">${maint}${rest}${p.err?"":'<button class="btn" type="button" data-go="macros">Get my macros</button>'}</div>`);
+  out.querySelectorAll("#pace button").forEach(b=>b.addEventListener("click",()=>{if(p.pick.d===+b.dataset.d)return;ownChange(()=>{S.drop=+b.dataset.d;resetPlan()});save();drawCals()}));
+}
+
+/* ---------- macros tab ---------- */
+/* carb shift per training / rest day. Balances exactly over the week for each split */
+const SHIFT={"3":[40,30],"4":[30,40],"5":[20,50]};
+/* g per kg. Carbs always fill what's left */
+const STYLES={
+ hpmf:{n:"Balanced",s:"High protein, moderate fat",p:2.2,f:.9,t:"<b>The easiest one to live with.</b> Protein keeps you full and there's enough fat for normal meals, eggs, red meat and a bit of cheese. If you're not sure, pick this."},
+ hplf:{n:"Stay fuller",s:"Highest protein, lower fat",p:2.4,f:.6,t:"<b>Best if you get hungry on a diet.</b> The most protein of the four, and dropping the fat leaves you room for carbs too. You'll need lean meat, white fish and low fat dairy, and you'll have to watch your oils."},
+ hcmp:{n:"Train harder",s:"Higher carb, moderate fat",p:1.8,f:.8,t:"<b>Best if you want good training sessions without giving up fats.</b> Still enough protein to hold on to your muscle, with more carbs to train on."},
+ hclf:{n:"Carb lover",s:"Highest carb, lower fat",p:1.9,f:.6,t:"<b>Best if you train hard or do a lot of cardio.</b> The most carbs of the four. Ideal if you love rice, potatoes, oats and fruit, but keep an eye on oils, cheese and nuts."}};
+function macros(target,style){
+  const cap=27*(S.h/100)**2,ref=Math.min(S.w,cap);
+  let {p,f}=STYLES[style];
+  const carb=()=>(target-Math.round(ref*p)*4-Math.round(ref*f)*9)/4;
+  while(carb()<80&&f>.61)f-=.1;
+  while(carb()<80&&p>1.61)p-=.1;
+  return {p:Math.round(ref*p),f:Math.round(ref*f),c:Math.max(0,Math.round(carb())),capped:S.w>cap,ref,ppk:p,fpk:f};
+}
+const block=(label,cal,m)=>`<div class="dayblk"><span class="eyebrow">${label}</span><div class="stats">
+  <div class="st cal"><span>Calories</span><b>${fmt(cal)}</b></div><div class="st"><span>Protein</span><b>${m.p}g</b></div><div class="st"><span>Carbs</span><b>${m.c}g</b></div><div class="st"><span>Fat</span><b>${m.f}g</b></div></div></div>`;
+function drawMacros(){
+  const p=plan(),out=$("macOut");
+  if(p.err){paint(out,`<div class="stack"><h2>Your macros</h2>${errBox(p)}</div>`);return}
+  if(!STYLES[S.style])S.style="hpmf";
+  const T=p.target,m=macros(T,S.style),[up,dn]=SHIFT[S.split],n=+S.split;
+  const canCyc=m.c-dn>=50,cyc=S.cyc&&canCyc;
+  paint(out,`<div class="stack-lg">
+  <div class="stack"><h2>${S.goal==="lose"?"Your macros for dropping fat":"Your macros"}</h2><p class="lede">You're eating <b>${fmt(T)} calories a day</b>${S.goal==="hold"?", to hold your weight":T<p.maint?`, ${fmt(p.maint-T)} under maintenance`:""}.</p></div>
+  ${S.goal==="lose"?`<div class="ready"><h3>This is a guide</h3>
+    <p>${fmt(T)} is your starting point, not a rule. Your body might need a bit more or a bit less, and you won't know until you've done it for a couple of weeks.</p>
+    <p>Stick to it for 2 weeks and watch your weekly average. If your weight's coming down and you feel good, leave it alone. If nothing's moving, check your tracking and give it another week. Still nothing? Take 100 off. If it's dropping fast, or you're exhausted and your training's falling apart, add 100.</p>
+    <div class="stepper"><span>Adjust it</span><div class="wk"><button type="button" id="tDown" aria-label="Take off 50 calories" ${T<=floorCal()?"disabled":""}>−</button><span>${fmt(T)}</span><button type="button" id="tUp" aria-label="Add 50 calories" ${T>=p.maint?"disabled":""}>+</button></div>${T!==p.pick.eat?`<button class="btn-ghost" type="button" id="tReset">Back to ${fmt(p.pick.eat)}</button>`:""}</div>
+    ${T<=floorCal()?`<p class="fine">That's as low as I'd go.</p>`:""}</div>`:""}
+  <div class="stack"><h2>Pick your macros</h2><p>All four are the same calories, so they'll all work. Go with the one that suits how you like to eat.</p>
+  <div class="seg seg2" id="styleSeg">${Object.entries(STYLES).map(([k,v])=>{const x=macros(T,k);return `<button type="button" id="st-${k}" data-s="${k}" aria-pressed="${S.style===k}"><b>${v.n}</b><small class="sub">${v.s}</small><small>${x.p}g protein<br>${x.c}g carbs<br>${x.f}g fat</small></button>`}).join("")}</div>
+  <p>${STYLES[S.style].t}</p></div>
+  ${cyc?block(`Training day · ${n} a week`,T+up*4,{...m,c:m.c+up})+block(`Rest day · ${7-n} a week`,T-dn*4,{...m,c:m.c-dn}):block("Every day",T,m)}
+  <div class="stack"><div class="seg seg2" id="cycSeg">
+    <button type="button" id="cy0" data-c="0" aria-pressed="${!cyc}"><b>Same every day</b><small>Simplest. Start here</small></button>
+    <button type="button" id="cy1" data-c="1" aria-pressed="${cyc}" ${canCyc?"":"disabled"}><b>Training &amp; rest days</b><small>${canCyc?"More carbs when you train":"Your carbs are too low to split"}</small></button></div>
+    <p class="fine">Your weekly total is ${fmt(T*7)} calories either way. The split is based on the ${n} day plan you've got picked on the Training tab.</p></div>
+  <div class="mac">
+    <div class="stack"><div class="machead"><h3>Protein</h3><span>${m.p}g · ${fmt(m.p*4)} cals</span></div><p class="fine">4 calories a gram. This is what protects your muscle in a deficit, so hit it every day. Yours is set at ${m.ppk.toFixed(1)}g per kg${m.capped?` of ${wt(m.ref)} rather than your full bodyweight. Body fat doesn't need feeding, and going off your full weight would give you a number that's hard to eat`:" of bodyweight"}.</p><p><b>Good options:</b> Chicken, Turkey, Lean mince, Fish, Eggs, Greek yoghurt, Whey</p></div>
+    <div class="stack"><div class="machead"><h3>Carbs</h3><span>${m.c}g · ${fmt(m.c*4)} cals</span></div><p class="fine">4 calories a gram. This is your training fuel, and it doesn't make you fat. Eating over your calories does. Have your biggest carb meals before and after you train. Try to get 25–30g of fibre in too.</p><p><b>Good options:</b> Rice, Potatoes, Pasta, Oats, Bread, Bagels, Wraps, Cereal, Fruit, Honey, Jam, Dates</p></div>
+    <div class="stack"><div class="machead"><h3>Fat</h3><span>${m.f}g · ${fmt(m.f*9)} cals</span></div><p class="fine">9 calories a gram, so it adds up fast. You need it for your hormones and joints, so don't cut it out.</p><p><b>Good options:</b> Eggs, Peanut butter, Almond butter, Dark chocolate (70% or above), Olive oil, Avocado</p></div>
+  </div>
+  <button class="btn" type="button" data-go="train">Go to training</button></div>`);
+  if($("tDown")){
+    /* step from what they see, so a check in change is folded in rather than fought with */
+    const setT=v=>{ownChange(()=>{S.tweak=v-p.pick.eat;S.adj=0});save();drawMacros()};
+    $("tDown").addEventListener("click",()=>setT(T-50));$("tUp").addEventListener("click",()=>setT(T+50));
+    if($("tReset"))$("tReset").addEventListener("click",()=>setT(p.pick.eat));
+  }
+  const on=(sel,fn)=>out.querySelectorAll(sel+" button").forEach(b=>b.addEventListener("click",()=>{fn(b.dataset);save();drawMacros()}));
+  on("#styleSeg",d=>S.style=d.s);on("#cycSeg",d=>S.cyc=d.c==="1");
+}
+
+/* ---------- training ---------- */
+/* Based on the Bulking Season Blueprint splits, volume trimmed for a deficit. true = superset pair */
+const SPLITS={
+ "3":[
+  {name:"Full body 1",ex:[["Barbell RDL","3 × 6–8"],["Machine chest fly","2 × 10–12"],["Lat pulldown","3 × 8–10"],["Incline Smith chest press","2 × 5–8, 1 × 10–12"],["Chest-supported upper back row","3 × 6–8"],["Dumbbell lateral raise","3 × 10–12"],["Rope tricep pushdown","2 × 8–12",true],["EZ bar cable curl","2 × 8–12",true]]},
+  {name:"Full body 2",ex:[["Lying ham curl","2 × 12–15, DROP SET LAST SET"],["Leg extension","2 × 10–12"],["Hack squat","2 × 6–8, 1 × 10–12"],["Flat dumbbell press","2 × 6–8, 1 × 10–12"],["Bent over barbell row","3 × 6–8"],["Smith machine shoulder press","2 × 6–8, 1 × 10–12"],["Single arm cable/machine row","2 × 10–12"],["Calf raise","2 × 15–20"]]},
+  {name:"Full body 3",ex:[["Seated hamstring curl","2 × 10–12"],["Bulgarian split squat","3 × 8–10"],["T bar row","3 × 6–8"],["Incline DB press","3 × 6–8"],["High cable chest fly","2 × 12–15"],["Single arm cable lateral raise","3 × 10–12"],["EZ bar skull crusher","2 × 8–12",true],["Dumbbell incline curl","2 × 8–12",true]]}],
+ "4":[
+  {name:"Push",ex:[["Machine chest fly","3 × 10–12"],["Incline Smith chest press","2 × 5–8, 1 × 10–12"],["Flat machine chest press","3 × 6–10"],["Dumbbell lateral raise","3 × 10–12"],["Machine shoulder press","2 × 5–8, 1 × 10–12"],["V bar tricep pushdown","3 × 8–10, DROP SET LAST SET"]]},
+  {name:"Pull",ex:[["Lat pulldown","3 × 8–10"],["Bent over barbell row","3 × 5–7"],["Chest-supported upper back row","2 × 5–8, 1 × 10–12"],["Single arm cable/machine row","3 × 8–12"],["Cable rear delt fly","3 × 12–15"],["Dual Bayesian curl","3 × 8–10, DROP SET LAST SET"]]},
+  {name:"Lower",ex:[["Seated hamstring curl","3 × 10–12"],["Leg extension","3 × 10–12"],["Hack squat","2 × 5–8, 1 × 10–12"],["Bulgarian split squat","3 × 8–10"],["Hip thrust","3 × 8–10"],["45° hip extension","3 × 10–15"],["Calf raise","3 × 15–20"]]},
+  {name:"Upper",ex:[["Pull-up or assisted pull-up","3 × 8–10"],["High cable chest fly","3 × 10–12"],["Flat dumbbell press","3 × 6–8"],["T bar row","3 × 8–10"],["Single arm cable lateral raise","3 × 12–15"],["Straight bar tricep pushdown","3 × 8–12",true],["Rope hammer curl","3 × 8–12",true]]}],
+ "5":[
+  {name:"Push",ex:[["Incline machine/cable chest fly","3 × 10–12"],["Flat machine chest press","3 × 6–10"],["Incline DB press","2 × 5–8, 1 × 8–10"],["Smith machine shoulder press","2 × 5–8, 1 × 10–12"],["Dumbbell lateral raise","3 × 12–15"],["EZ bar skull crusher","3 × 6–8"]]},
+  {name:"Pull",ex:[["Pull-up or assisted pull-up","3 × 8–10"],["Bent over barbell row","2 × 6–8, 1 × 10–12"],["T bar row","3 × 6–10"],["High cable single arm row","3 × 10–12"],["Rear delt machine fly","3 × 15–20"],["Dumbbell hammer curl","3 × 8–10"]]},
+  {name:"Legs",ex:[["Seated hamstring curl","3 × 10–12"],["Leg extension","3 × 8–10"],["Hack squat","2 × 5–8, 1 × 10–12"],["Barbell RDL","3 × 6–10"],["Calf raise","3 × 15–20"]]},
+  {name:"Upper",ex:[["Lat pulldown","3 × 10–12"],["Incline Smith chest press","3 × 6–8"],["Chest-supported upper back row","2 × 5–8, 1 × 8–10"],["Machine chest fly","3 × 8–10"],["Single arm cable lateral raise","3 × 10–12"]]},
+  {name:"Legs & arms",ex:[["Leg press","2 × 6–8, 1 × 10–12"],["45° hip extension","3 × 10–15"],["Bulgarian split squat","3 × 8–10"],["Bodyweight or weighted tricep dip","3 × 6–8"],["Machine preacher curl","3 × 8–10"],["Rope tricep pushdown","2 × 10–12",true],["Dumbbell incline curl","2 × 10–12",true]]}]
+};
+const WEEKDAYS={"3":["Full body 1","Rest","Full body 2","Rest","Full body 3","Rest","Rest"],"4":["Push","Pull","Rest","Lower","Rest","Upper","Rest"],"5":["Push","Pull","Legs","Rest","Upper","Legs & arms","Rest"]};
+const CUES=[["Find your weights","This week is about setting the numbers. Keep 2–3 reps in the tank on every set."],
+ ["Check your numbers","Make sure the numbers you set last week are accurate. Push to 1 rep left in the tank."],
+ ["Build on it","Now we build on the numbers you've set. From here on in, every week is about matching or progressing. Push your sets hard and to failure. Use safety bars or a spotter on barbell lifts."],
+ ...Array(4).fill(["Match or progress","Look at last week's numbers and match or beat them on every lift. One more rep counts. If you're dropping fat, matching your lifts is still a win."]),
+ ["Check your progress","Same again: match or progress. Then scroll down and see how far you've come since week 1."]];
+const exName=(d,e)=>SPLITS[S.split][d].ex[e][0];
+const lk=(w,d,e,i,n)=>[S.split,w,d,e,n||exName(d,e,w),i].join("|");
+const parseSets=t=>t.split(",").flatMap(x=>{const m=x.trim().match(/^(\d+)\s*×\s*(.+)$/);return m?Array(+m[1]).fill(m[2]):[]});
+const done=v=>v&&v[1]>0;
+/* best set: estimated strength, or reps when no weight is logged */
+const score=v=>(v[0]>0?1000+v[0]*(1+v[1]/30):v[1]);
+const best=(w,d,e,n)=>{let b=null;parseSets(SPLITS[S.split][d].ex[e][1]).forEach((_,i)=>{const v=S.log[lk(w,d,e,i,n)];if(done(v)&&(!b||score(v)>score(b)))b=v});return b};
+const setTxt=v=>(v[0]?v[0]+"kg × ":"")+v[1]+(v[0]?"":" reps");
+function sessCount(w,d){let n=0,t=0;SPLITS[S.split][d].ex.forEach((x,e)=>parseSets(x[1]).forEach((_,i)=>{t++;if(done(S.log[lk(w,d,e,i)]))n++}));return [n,t]}
+function lastBest(d,e){for(let w=S.lw-1;w>0;w--){const b=best(w,d,e,exName(d,e));if(b)return [w,b]}return null}
+function upText(e){const b=best(S.lw,S.ld,e),l=lastBest(S.ld,e);if(!l)return "";
+  if(!b)return "To beat: "+setTxt(l[1])+" from week "+l[0];
+  return score(b)>score(l[1])?"Up on week "+l[0]+": "+setTxt(l[1])+" → "+setTxt(b):"Best in week "+l[0]+" was "+setTxt(l[1])}
+function exCard(x,e){
+  const nm=exName(S.ld,e),low=parseInt(x[1].split("×")[1]);
+  const rows=parseSets(x[1]).map((t,i)=>{const c=S.log[lk(S.lw,S.ld,e,i)]||[],p=S.log[lk(S.lw-1,S.ld,e,i,nm)]||[];
+    return `<div class="srow"><span>${i+1}</span><span>${t}</span>${[0,1].map(f=>`<input id="l-${e}-${i}-${f}" inputmode="${f?"numeric":"decimal"}" data-e="${e}" data-i="${i}" data-f="${f}" value="${c[f]??""}" placeholder="${p[f]??(f?"reps":"kg")}" aria-label="${nm} set ${i+1} ${f?"reps":"kg"}">`).join("")}</div>`}).join("");
+  return `<article class="exc"><header><b>${e+1}</b><div><h3>${nm}</h3><div class="tgt">${x[1].split(",").map(t=>`<span>${t.trim()}</span>`).join("")}<span>${x[2]?"Rest 90 sec after both":low<=6?"Rest 2–3 min":"Rest 90 sec"}</span></div>
+    <p class="up" id="up-${e}">${upText(e)}</p></div></header><div class="sets"><div class="srow h"><span>Set</span><span>Reps</span><span>kg</span><span>Done</span></div>${rows}</div></article>`;
+}
+function progress(){
+  const days=SPLITS[S.split];
+  const grid=`<div class="grid8"><span></span>${Array.from({length:8},(_,i)=>`<span>${i+1}</span>`).join("")}${days.map((d,j)=>`<span class="n">${d.name}</span>${Array.from({length:8},(_,i)=>{const [n,t]=sessCount(i+1,j);return `<button type="button" data-gw="${i+1}" data-gd="${j}" class="${n===t?"full":n?"part":""}" aria-label="Week ${i+1} ${d.name}, ${n} of ${t} sets logged">${n===t?"✓":""}</button>`}).join("")}`).join("")}</div>`;
+  const rows=[];days.forEach((d,j)=>d.ex.forEach((x,e)=>{let f=null,b=null,fw=0;for(let w=1;w<=8;w++){const v=best(w,j,e,exName(j,e,8));if(!v)continue;if(!f){f=v;fw=w}else if(!b||score(v)>score(b))b=v}
+    if(f&&b)rows.push([exName(j,e,8),d.name,f,b,score(b)>score(f)])}));
+  return `<div class="stack"><h2>Your 8 weeks</h2><p>Each column is a week. Tap a box to jump to that session.</p>${grid}</div>
+   ${rows.length?`<div class="stack"><h3>How far you've come</h3><div class="tbl-wrap"><table class="cmp"><thead><tr><th style="width:44%">Lift</th><th>First</th><th>Best since</th></tr></thead><tbody>${rows.map(r=>`<tr><td style="font-family:var(--body);border-left:0">${r[0]}<br><small style="color:var(--muted)">${r[1]}</small></td><td>${setTxt(r[2])}</td><td class="${r[4]?"chg":""}">${setTxt(r[3])}${r[4]?" ↑":""}</td></tr>`).join("")}</tbody></table></div></div>`:""}`;
+}
+function drawHow(){
+  paint($("howOut"),`  <div class="stack"><h2>How to train</h2>
+  <p>Every set you log wants to be a working set. Push these sets hard and train to failure, or as close to it as you can.</p>
+  <p>When you start each exercise, do 1–3 warm up sets to get a feel for the movement. These don't need to be in the rep range, they just want to get you primed and ready.</p>
+  <p><b>Your last sets matter most.</b> Your final sets want to be your heaviest and hardest. Back off sets and drop sets are lighter, but just as hard. Take all of them to complete failure, where you can't get another rep with good form.${S.lw<3?" That starts in week 3. For weeks 1 and 2, hold back like it says on your plan.":""}</p>
+  ${S.lw<3?"":"<p><b>Not sure if you're training hard enough?</b> If your last rep moved at the same speed as your first, you had more in you. The last couple of reps should slow right down, even though you're pushing as hard as you can.</p>"}</div>
+  <div class="ready"><h3>When to progress the weight</h3><p>If the rep range is 8–10, pick a weight you can hit 8 reps with. Stay on it until you can hit 10, then put the weight up. Do this for each set, building up to your heaviest set.</p>
+   <p><b>Example, 3 × 8–10</b></p><table class="cmp eg"><thead><tr><th>Set</th><th>This week</th><th>Next week</th></tr></thead><tbody><tr><td>1</td><td>40kg × 10</td><td>Go up to 42.5kg</td></tr><tr><td>2</td><td>42.5kg × 9</td><td>Stay, aim for 10</td></tr><tr><td>3</td><td>45kg × 8</td><td>Stay, aim for 9</td></tr></tbody></table></div>
+  <button class="btn" type="button" id="toPlan">Go to the plans</button>`);
+  $("toPlan").addEventListener("click",()=>{S.tv="plan";save();drawTrain();window.scrollTo({top:0})});
+}
+function drawTrain(){
+  press("#tvSeg","tv",S.tv);$("howOut").hidden=S.tv!=="how";$("planBox").hidden=S.tv!=="plan";
+  if(S.tv==="how"){drawHow();return}
+  press("#splitSeg","split",S.split);
+  const days=SPLITS[S.split];if(S.ld>=days.length)S.ld=0;
+  const d=days[S.ld],cue=CUES[S.lw-1];let html="",i=0;
+  while(i<d.ex.length){if(d.ex[i][2]){let g="";while(i<d.ex.length&&d.ex[i][2]){g+=exCard(d.ex[i],i);i++}html+=`<div class="ssgroup"><p>Superset: one set of each, then rest</p>${g}</div>`}else{html+=exCard(d.ex[i],i);i++}}
+  const [n,t]=sessCount(S.lw,S.ld);
+  paint($("splitOut"),`<div class="stack"><h3>A week looks like this</h3><div class="days">${WEEKDAYS[S.split].map((x,k)=>`<div class="${x==="Rest"?"":"on"}"><b>${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][k]}</b>${x.replace("Full body ","Full ")}</div>`).join("")}</div><p class="fine">Move the days to fit your life. ${S.split==="3"?"Just keep a day off between sessions.":"Just keep them in order. Miss one? Pick up where you left off, don't cram two into a day."}</p></div>
+  <div class="logbar"><div class="daytabs" style="grid-template-columns:repeat(${days.length},minmax(0,1fr))">${days.map((x,j)=>`<button type="button" id="dt${j}" data-d="${j}" aria-pressed="${j===S.ld}">${x.name}</button>`).join("")}</div>
+   <div class="toolbar"><div class="wk"><button type="button" id="wkPrev" aria-label="Previous week" ${S.lw<=1?"disabled":""}>‹</button><span>Week ${S.lw}</span><button type="button" id="wkNext" aria-label="Next week" ${S.lw>=8?"disabled":""}>›</button></div><span id="setCount">${n} of ${t} sets logged</span></div></div>
+  <div class="cue"><h3>${cue[0]}</h3><p>${cue[1]}</p></div>
+  <p class="note">Grey numbers are what you did last week.</p>
+  <div class="exlist">${html}</div>
+  <div id="prog" class="stack-lg">${progress()}</div>
+  <p class="note">Your logs save on this device, so use the same phone and browser each time.</p>`);
+  const o=$("splitOut");
+  o.querySelectorAll(".daytabs button").forEach(b=>b.addEventListener("click",()=>{S.ld=+b.dataset.d;save();drawTrain()}));
+  $("wkPrev").addEventListener("click",()=>{S.lw--;save();drawTrain()});$("wkNext").addEventListener("click",()=>{S.lw++;save();drawTrain()});
+  const grid=()=>o.querySelectorAll("[data-gw]").forEach(b=>b.addEventListener("click",()=>{S.lw=+b.dataset.gw;S.ld=+b.dataset.gd;save();drawTrain();o.querySelector(".logbar").scrollIntoView()}));grid();
+  o.querySelectorAll(".srow input").forEach(inp=>inp.addEventListener("input",()=>{
+    const k=lk(S.lw,S.ld,+inp.dataset.e,+inp.dataset.i),v=S.log[k]||[null,null];v[+inp.dataset.f]=num(inp.value);
+    if(v[0]==null&&v[1]==null)delete S.log[k];else S.log[k]=v;save();
+    $("up-"+inp.dataset.e).textContent=upText(+inp.dataset.e);const [a,b]=sessCount(S.lw,S.ld);$("setCount").textContent=a+" of "+b+" sets logged";$("prog").innerHTML=progress();grid();
+  }));
+}
+document.querySelectorAll("#tvSeg button").forEach(b=>b.addEventListener("click",()=>{S.tv=b.dataset.tv;save();drawTrain()}));
+document.querySelectorAll("#splitSeg button").forEach(b=>b.addEventListener("click",()=>{S.split=b.dataset.split;S.ld=0;save();drawTrain()}));
+
+/* ---------- check in ---------- */
+const days7=w=>Array.from({length:7},(_,i)=>S.wi[w+"-"+i]).filter(v=>v>30&&v<300);
+/* week 1 is the baseline so it needs all 7. After that a finished week counts with 5 or 6. The page never mentions this, daily weigh-ins are the aim */
+const weekOver=w=>startDate(w*7)<=new Date();
+const wAvg=w=>{const a=days7(w);return a.length===7||(w>1&&a.length>=5&&weekOver(w))?avg(a):null};
+function advice(p,L){
+  const A=[null];for(let w=1;w<=8;w++)A.push(wAvg(w));
+  const n=days7(L).length;
+  if(!A[L])return {h:n+" of 7 weigh-ins done",t:"Log your weight every morning this week. Once all 7 are in, I'll tell you what to do next."};
+  /* last week: no more calorie advice, there's no week 9 to use it in */
+  if(L===8){const f=A.findIndex(Boolean);return {h:"That's 8 weeks done",t:f<8?`Your weekly average went from ${wt(A[f])} in week ${f} to ${wt(A[8])} in week 8.`:`Your week 8 average is ${wt(A[8])}.`,good:1}}
+  if(L===1)return {h:"That's your baseline",t:"Your week 1 average is "+wt(A[1])+". Don't change anything yet. You'll get your first proper answer at the end of week 3."};
+  if(L===2)return {h:"Keep going",t:"Two weeks done. Don't change your calories off one week. You'll get your first proper answer at the end of week "+(A[1]?3:4)+"."};
+  if(!A[L-2])return {h:"Keep going",t:`Week ${L-2} is missing some weigh-ins, so there's nothing to compare this week with. Keep your calories the same and log all 7 days.`};
+  const loss=(A[L-2]-A[L])/2,pct=loss/A[L],T=p.rate,dir=loss>=0?"down ":"up ",by=dw(Math.abs(loss));
+  const head=Math.abs(loss)<.05?"Your average hasn't moved in the last two weeks. ":`Over the last two weeks you're ${dir}${by} a week on average. `;
+  /* a change made after this week finished still counts, as long as this is their latest full week */
+  if(S.adjWk&&L-S.adjWk<2&&(L>=S.adjWk||!A.slice(L+1).some(Boolean)))return {h:"You've just made a change",t:head+(S.chg?"You've changed your calories yourself since then, so don't change them again yet. ":"")+"Give your new calories two full weeks before you touch them again."};
+  /* first time it sticks: check tracking and wait a week. Only offer a drop if it was stuck at the last check in too */
+  const slowAt=k=>{if(!A[k]||!A[k-2])return false;const l=(A[k-2]-A[k])/2;return S.goal==="hold"?l/A[k]<-.0025:l<T*.6};
+  const again=L>3&&slowAt(L-1)&&(!S.adjWk||L-1-S.adjWk>=2);
+  const checks=["Have you weighed and logged everything, including oils, sauces, drinks and the bits you pick at?","Have you tracked your weekends as well as your weekdays?","Have you hit your calories every day, not just most days?","Have your steps stayed the same?"];
+  const lower=(first,still,n)=>{
+    if(!again)return {h:first+". Give it another week",t:head+"Don't change your calories yet. Go through these honestly first:",list:checks,
+      t2:"If any of them are a no, fix that and carry on. If they're all a yes, it could just be water. Salty food, bad sleep and hard training can all hide fat loss on the scale. Either way, give it one more week.",warn:1};
+    const to=Math.max(floorCal(),p.target-n);
+    if(to>=p.target)return {h:still,t:head+"You're already as low as I'd take your calories, so add 2k steps a day instead. If that doesn't shift it, spend 1–2 weeks at maintenance and go again.",warn:1};
+    return {h:still,t:head+"You've given it the extra week. Be honest with these one more time:",list:checks,t2:"Any no's? Fix those first and leave your calories where they are. Already dropped your calories yourself? Give that 2 weeks first. All yes and you haven't dropped them? Then it's time to take a bit off.",to,L,warn:1,btn:"My tracking's solid. Drop to "};
+  };
+  if(S.goal==="hold"){
+    if(Math.abs(pct)<=.0025)return {h:"Holding steady",t:head+"That's maintenance. Leave your calories alone and put your effort into your lifts.",good:1};
+    if(loss>0&&L===3)return {h:"Leave it alone for now",t:head+"A lot of that will be water, which is normal in the first couple of weeks. Keep your calories the same and see what next week does.",good:1};
+    return loss>0?{h:"You're losing weight",t:head+"If you want to hold, eat a bit more.",to:p.target+100,L}:lower("You're creeping up","You're still creeping up",100);
+  }
+  if(pct>.01){
+    if(L===3)return {h:"Good start, but it's not all fat",t:head+"That's quick, but week 1 has a lot of water and Christmas food in it. Hold your calories and see what the next week does.",good:1};
+    return {h:"Too quick",t:head+"That's over 1% of your bodyweight a week, which puts your muscle and training at risk. Add some carbs back in.",to:p.target+100,L,warn:1};
+  }
+  if(loss>=T*.6)return {h:"It's working. Leave it alone",t:head+"That's right where you want to be. Don't change anything.",good:1};
+  if(loss>=T*.2)return lower("Slower than expected","Still slower than expected",100);
+  return loss<-.05?lower("Your weight's gone up","Your weight's still up",150):lower("Stalled","Still stalled",150);
+}
+function chart(p){
+  const A=[];for(let w=1;w<=8;w++)A.push(wAvg(w));
+  if(!A.some(Boolean))return "";
+  const W=Math.max(280,$("checkOut").clientWidth-2),H=230,l=8,r=S.unit==="kg"?62:78,t=18,b=28;
+  const all=A.filter(Boolean),lo=Math.min(...all)-.6,hi=Math.max(...all)+.6;
+  const X=i=>l+14+i*(W-l-r-14)/7,Y=v=>t+(hi-v)/(hi-lo)*(H-t-b),pts=A.map((v,i)=>v?[X(i),Y(v),v,i]:null).filter(Boolean),e=pts[pts.length-1];
+  return `<div class="stack"><h3>Your weekly average</h3><div class="chart">
+  <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly average weight. Latest: ${wt(e[2])} in week ${e[3]+1}">
+  <line x1="${l}" x2="${W-r+10}" y1="${H-b}" y2="${H-b}" stroke="var(--line)"/>
+  ${A.map((_,i)=>`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="13" fill="var(--muted)">${i?i+1:"Wk 1"}</text>`).join("")}
+  <polyline points="${pts.map(q=>q[0]+","+q[1]).join(" ")}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
+  ${pts.map(q=>`<g><circle cx="${q[0]}" cy="${q[1]}" r="16" fill="transparent"/><circle cx="${q[0]}" cy="${q[1]}" r="5" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/><title>Week ${q[3]+1}: ${wt(q[2])}</title></g>`).join("")}
+  <text x="${e[0]+11}" y="${e[1]-9}" font-size="15" font-weight="600" fill="var(--fg)">${wt(e[2])}</text></svg></div></div>`;
+}
+function checkResults(){
+  const p=plan(),w=S.cw,a=advice(p,w),full=wAvg(w),av=avg(days7(w)),pv=w>1?wAvg(w-1):null,box=$("chkRes");
+  for(let k=w+1;k<=8;k++)if(wAvg(k)&&a.to){a.to=0;a.t2=""} // only the latest full week can change calories
+  box.innerHTML=`<div class="stats" style="grid-template-columns:1fr 1fr"><div class="st cal"><span>${full?`Week ${w} average`:"Average so far"}</span><b>${av?wt(av):"–"}</b></div><div class="st"><span>Change on last week</span><b>${full&&pv?(Math.abs(av-pv)<.05?"No change":(av<pv?"−":"+")+dw(Math.abs(av-pv))):"–"}</b></div></div>
+  <div class="verdict ${a.warn?"warn":a.good?"":"soft"}"><h3>${a.h}</h3><p>${a.t}</p>${a.list?`<ul class="checks">${a.list.map(x=>`<li>${x}</li>`).join("")}</ul><p>${a.t2}</p>`:""}${a.to?`<button class="btn" type="button" id="apply">${a.btn||"Go up to "}${fmt(a.to)} calories</button>`:""}<p class="fine">You're currently on <b>${fmt(p.target)}</b> calories a day.</p>${!full&&pv?`<button class="btn-ghost" type="button" id="seeLast" style="align-self:flex-start">See your week ${w-1} check in</button>`:""}</div>
+  ${chart(p)}`;
+  if($("seeLast"))$("seeLast").addEventListener("click",()=>{S.cw=w-1;save();drawCheck()});
+  if($("apply"))$("apply").addEventListener("click",()=>{S.adj=a.to-p.planned;S.adjWk=a.L;S.chg=null;save();checkResults()});
+}
+function drawCheck(){
+  const p=plan(),out=$("checkOut");if(p.err){paint(out,errBox(p));return}
+  const w=S.cw,from=startDate((w-1)*7);
+  paint(out,`<div class="stack">${w===1?`<label class="f">Start date<input id="start" type="date" value="${S.start}"></label>`:""}<div class="toolbar"><div class="wk"><button type="button" id="cPrev" aria-label="Previous week" ${w<=1?"disabled":""}>‹</button><span>Week ${w}</span><button type="button" id="cNext" aria-label="Next week" ${w>=8?"disabled":""}>›</button></div><span>${nice(from)} to ${nice(startDate(w*7-1))}</span></div>
+   <div class="wdays">${Array.from({length:7},(_,i)=>{const d=startDate((w-1)*7+i),n=d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric"});return `<label class="f">${n}${wInputs(w+"-"+i,S.wi[w+"-"+i]??null,n)}</label>`}).join("")}</div></div><div id="chkRes" class="stack-lg"></div>`);
+  if($("start"))$("start").addEventListener("change",()=>{if($("start").value){S.start=$("start").value;S.seen=S.lw=curWeek();save();drawCheck()}});
+  $("cPrev").addEventListener("click",()=>{S.cw--;save();drawCheck()});$("cNext").addEventListener("click",()=>{S.cw++;save();drawCheck()});
+  out.querySelectorAll("[data-wk]").forEach(i=>i.addEventListener("input",()=>{const v=wRead(i.dataset.wk);if(v==null)delete S.wi[i.dataset.wk];else S.wi[i.dataset.wk]=v;save();checkResults()}));
+  checkResults();
+}
+let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.unlocked&&S.tab==="check"&&$("chkRes"))checkResults()},150)});
+
+if(/Instagram|FBAN|FBAV|TikTok|musical_ly/i.test(navigator.userAgent))$("igWarn").hidden=false;
+drawForm();syncWeek();S.cw=curWeek();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&syncWeek()&&S.unlocked)PAINT[S.tab]()});
+if(S.unlocked){unlock();showTab(S.tab)}
+</script>
+</body>
+</html>

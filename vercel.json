@@ -6,6 +6,7 @@
     { "source": "/3-day-split", "destination": "/3-day-split.html" },
     { "source": "/4day-split", "destination": "/4day-split.html" },
     { "source": "/marathon-plan", "destination": "/marathon-plan.html" },
-    { "source": "/bulking-season-blueprint", "destination": "/bulking-season-blueprint.html" }
+    { "source": "/bulking-season-blueprint", "destination": "/bulking-season-blueprint.html" },
+    { "source": "/january-blueprint", "destination": "/january-blueprint.html" }
   ]
 }
