@@ -186,6 +186,8 @@ table.cmp td.chg{color:var(--accent)}
 @media (max-width:520px){#proSeg,#fatSeg{grid-template-columns:repeat(2,minmax(0,1fr))}.seg button{padding:10px}.seg button b{font-size:16px}.seg button small{font-size:12px}.vs{grid-template-columns:1fr}.macros{grid-template-columns:1fr}.bar{grid-template-columns:80px 1fr 56px}}
 @media (prefers-reduced-motion:no-preference){.panel-in{animation:in .25s ease-out}@keyframes in{from{transform:translateY(6px)}to{transform:none}}}
 /* January additions */
+/* phones tint autofilled boxes yellow. The inset shadow covers it, and the long transition stops the tint showing */
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px var(--bg) inset!important;box-shadow:0 0 0 1000px var(--bg) inset!important;-webkit-text-fill-color:var(--fg)!important;caret-color:var(--fg);transition:background-color 99999s}
 .help{margin-top:36px;text-align:center;font-weight:600}.help a{color:var(--accent);display:inline-block;padding:10px 0}.help:not([hidden])+.foot{margin-top:24px}
 .checks{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .eg{border:1px solid var(--line)}.eg th:first-child{width:46px}table.eg td:first-child{border-left:0}table.eg td:last-child{font-family:var(--body);font-weight:600}
