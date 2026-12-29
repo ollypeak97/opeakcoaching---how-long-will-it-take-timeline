@@ -630,10 +630,10 @@ function upText(e){const b=best(S.lw,S.ld,e),l=lastBest(S.ld,e);if(!l)return "";
   if(!b)return "To beat: "+setTxt(l[1])+" from week "+l[0];
   return score(b)>score(l[1])?"Up on week "+l[0]+": "+setTxt(l[1])+" → "+setTxt(b):"Best in week "+l[0]+" was "+setTxt(l[1])}
 function exCard(x,e){
-  const nm=exName(S.ld,e),low=parseInt(x[1].split("×")[1]);
+  const nm=exName(S.ld,e);
   const rows=parseSets(x[1]).map((t,i)=>{const c=S.log[lk(S.lw,S.ld,e,i)]||[],p=S.log[lk(S.lw-1,S.ld,e,i,nm)]||[];
     return `<div class="srow"><span>${i+1}</span><span>${t}</span>${[0,1].map(f=>`<input id="l-${e}-${i}-${f}" inputmode="${f?"numeric":"decimal"}" data-e="${e}" data-i="${i}" data-f="${f}" value="${c[f]??""}" placeholder="${p[f]??(f?"reps":"kg")}" aria-label="${nm} set ${i+1} ${f?"reps":"kg"}">`).join("")}</div>`}).join("");
-  return `<article class="exc"><header><b>${e+1}</b><div><h3>${nm}</h3><div class="tgt">${x[1].split(",").map(t=>`<span>${t.trim()}</span>`).join("")}<span>${x[2]?"Rest 90 sec after both":low<=6?"Rest 2–3 min":"Rest 90 sec"}</span></div>
+  return `<article class="exc"><header><b>${e+1}</b><div><h3>${nm}</h3><div class="tgt">${x[1].split(",").map(t=>`<span>${t.trim()}</span>`).join("")}</div>
     <p class="up" id="up-${e}">${upText(e)}</p></div></header><div class="sets"><div class="srow h"><span>Set</span><span>Reps</span><span>kg</span><span>Done</span></div>${rows}</div></article>`;
 }
 function progress(){
